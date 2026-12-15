@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Kwench Barista</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF4FA3'/%3E%3Cpath d='M10 11h12l-1.5 14h-9L10 11z' fill='%23FFF5FA'/%3E%3Cpath d='M18 11l3-6' stroke='%23FFE14D' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Cozy 2.5D Kwench drink-making game."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-BLxOYBbk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-TIftOEFu.css">
+  </head>
+  <body>
+    <main class="viewport-bg">
+      <section class="game-shell" aria-label="Kwench Barista Game">
+        <!-- TOP 20%: CLEAN HUD & HERO ORDER TICKET RAIL -->
+        <header class="hud-zone" id="hud-zone">
+          <div class="hud-top-bar">
+            <div class="hud-pill hud-shift-pill" id="hud-shift-label">Shift 1</div>
+            <div class="hud-lives" id="hud-lives" aria-label="Lives"></div>
+            <div class="hud-quota-wrap">
+              <div class="hud-quota-meta">
+                <span id="hud-quota-text">0 / 5</span>
+                <span class="hud-score-text" id="hud-score-text">0 pts</span>
+              </div>
+              <div class="quota-track">
+                <div class="quota-fill" id="hud-quota-fill" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="hud-badges">
+              <div class="hud-pill hud-streak hidden" id="hud-streak">x0</div>
+              <div class="hud-pill hud-timer" id="hud-timer">02:00</div>
+            </div>
+            <button
+              type="button"
+              class="mini-icon-btn"
+              id="btn-mute"
+              aria-label="Toggle Sound"
+              title="Toggle Sound"
+            ></button>
+          </div>
+
+          <div class="ticket-rail-bar">
+            <div class="brass-rail"></div>
+            <div class="order-tickets" id="order-tickets"></div>
+          </div>
+        </header>
+
+        <!-- MIDDLE 55%: 3D SPRITE-STACK CAFE STAGE -->
+        <div class="stage-zone" id="stage-zone">
+          <canvas id="game-canvas"></canvas>
+
+          <div class="stage-toast hidden" id="stage-toast"></div>
+
+          <button
+            type="button"
+            class="stage-fps-btn"
+            id="btn-debug"
+            title="Toggle FPS & Draw Call Stats (F3)"
+          >
+            FPS
+          </button>
+
+          <aside class="debug-overlay hidden" id="debug-overlay" aria-live="polite">
+            <div class="dbg-row"><span>FPS</span><strong id="dbg-fps">60</strong></div>
+            <div class="dbg-row"><span>Draws</span><strong id="dbg-draws">0</strong></div>
+            <div class="dbg-row"><span>Tris</span><strong id="dbg-tris">0</strong></div>
+            <div class="dbg-row"><span>DPR</span><strong id="dbg-dpr">1.0</strong></div>
+            <div class="dbg-row"><span>Pool</span><strong id="dbg-pool">0</strong></div>
+            <div class="dbg-row"><span>Slices</span><strong id="dbg-slices">0</strong></div>
+          </aside>
+        </div>
+
+        <!-- BOTTOM 25%: STREAMLINED THUMB DECK -->
+        <footer class="thumb-deck" id="thumb-deck">
+          <div class="deck-tabs" id="deck-tabs" role="tablist" aria-label="Ingredient Stations">
+            <button type="button" class="deck-tab is-active" data-station="0">
+              <span class="tab-dot"></span><span>Cup</span>
+            </button>
+            <button type="button" class="deck-tab" data-station="1">
+              <span class="tab-dot"></span><span>Base</span>
+            </button>
+            <button type="button" class="deck-tab" data-station="2">
+              <span class="tab-dot"></span><span>Boba</span>
+            </button>
+            <button type="button" class="deck-tab" data-station="3">
+              <span class="tab-dot"></span><span>Mix</span>
+            </button>
+            <button type="button" class="deck-tab" data-station="4">
+              <span class="tab-dot"></span><span>Top</span>
+            </button>
+          </div>
+
+          <div class="deck-main-row">
+            <div class="deck-center-pad" id="deck-actions"></div>
+
+            <div class="deck-side-col">
+              <button type="button" class="tactile-btn btn-serve" id="btn-serve">
+                <span>SERVE</span>
+              </button>
+              <button type="button" class="tactile-btn btn-trash" id="btn-trash">
+                <span>Clear</span>
+              </button>
+            </div>
+          </div>
+        </footer>
+
+        <!-- FIRST-VISIT ONBOARDING OVERLAY -->
+        <div class="overlay-screen hidden" id="overlay-onboarding">
+          <div class="onboarding-card">
+            <div class="neon-badge">KWENCH</div>
+            <h1 class="onboarding-heading">Welcome to Kwench</h1>
+
+            <div class="onboarding-steps">
+              <div class="onboard-row">
+                <div class="onboard-icon">
+                  <svg viewBox="0 0 36 36">
+                    <rect x="6" y="5" width="24" height="26" rx="4" fill="#FFFDF9" stroke="#FF4FA3" stroke-width="2.4" />
+                    <path d="M12 13h12M12 19h8" stroke="#4A2035" stroke-width="2.4" stroke-linecap="round" />
+                    <circle cx="24" cy="24" r="4" fill="#22C55E" />
+                  </svg>
+                </div>
+                <div class="onboard-copy">
+                  <strong>Read the top ticket</strong>
+                  <span>Ingredient icons turn green as you match them</span>
+                </div>
+              </div>
+
+              <div class="onboard-row">
+                <div class="onboard-icon">
+                  <svg viewBox="0 0 36 36">
+                    <path d="M10 10h16l-2.2 19H12.2L10 10z" fill="#D5F4FF" stroke="#3C8AA8" stroke-width="2.2" />
+                    <path d="M11.5 16h13l-1.5 11.5H13L11.5 16z" fill="#FFE135" />
+                    <circle cx="15" cy="24" r="2" fill="#E11D48" />
+                    <circle cx="21" cy="24" r="2" fill="#E11D48" />
+                  </svg>
+                </div>
+                <div class="onboard-copy">
+                  <strong>Tap bottom tabs to fill fast</strong>
+                  <span>Cup &middot; Base &middot; Boba &middot; Mix &middot; Top</span>
+                </div>
+              </div>
+
+              <div class="onboard-row">
+                <div class="onboard-icon">
+                  <svg viewBox="0 0 36 36">
+                    <path d="M15 28L23 8l5-1" fill="none" stroke="#FF4FA3" stroke-width="4" stroke-linecap="round" />
+                    <path d="M9 17l5 5 11-11" fill="none" stroke="#10B981" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="onboard-copy">
+                  <strong>Auto-serves when ready!</strong>
+                  <span>Match every icon to auto-serve &bull; 3 hearts per shift</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="cta-btn cta-primary cta-lg" id="btn-onboarding-start">
+              Start
+            </button>
+          </div>
+        </div>
+
+        <!-- RETURNING-VISIT QUICK START OVERLAY (TRANSPARENT OVER LIVE 3D COUNTER) -->
+        <div class="overlay-screen overlay-transparent hidden" id="overlay-quickstart">
+          <button
+            type="button"
+            class="help-pill"
+            id="btn-show-onboarding"
+            title="How to Play"
+            aria-label="How to Play"
+          >
+            ?
+          </button>
+          <div class="quickstart-stack">
+            <div class="neon-badge neon-badge-lg">KWENCH</div>
+            <button type="button" class="cta-btn cta-primary cta-hero" id="btn-quick-start">
+              START
+            </button>
+          </div>
+        </div>
+
+        <!-- STREAMLINED RESULTS MODAL -->
+        <div class="overlay-screen hidden" id="overlay-results">
+          <div class="modal-card modal-results">
+            <div class="results-badge" id="results-badge">SHIFT CLEAR!</div>
+            <h2 id="results-headline">Shift Complete!</h2>
+            <p class="modal-sub" id="results-subline"></p>
+            <div class="results-stats">
+              <div class="stat-tile"><span>Score</span><strong id="res-score">0</strong></div>
+              <div class="stat-tile"><span>Best Streak</span><strong id="res-streak">0x</strong></div>
+              <div class="stat-tile"><span>Misses</span><strong id="res-mistakes">0</strong></div>
+            </div>
+            <button type="button" class="cta-btn cta-primary cta-lg" id="btn-res-primary">
+              Start Shift 2
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>
